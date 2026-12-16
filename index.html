@@ -33,9 +33,11 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #in{position:absolute;inset:24px 24px 24px 84px;display:grid;grid-template-columns:232px minmax(0,1fr) 218px;gap:22px}
 #pic{border:4px solid var(--ink);border-radius:6px;overflow:hidden}#pic svg{display:block;width:100%;height:100%}
 #tx{display:flex;flex-direction:column;justify-content:center}
-#name{margin:0 0 8px;font:400 50px/1.02 MapDisplay,MapSerifSC,serif;color:var(--plum);text-wrap:balance}.zh #name{font-weight:900;font-size:46px;line-height:1.15}
-#about{margin:0;font-size:29px;line-height:1.28}.plain #about{font-size:36px}.plain #name{margin-bottom:14px}
-#fact{margin-top:14px;padding:9px 16px 10px;background:#FFE9A8;border:3px solid var(--ink);border-radius:6px;font-size:23px;line-height:1.24}
+#name{margin:0 0 8px;font:400 calc(48px*var(--k,1))/1.02 MapDisplay,MapSerifSC,serif;color:var(--plum);text-wrap:balance}.zh #name{font-weight:900;font-size:calc(44px*var(--k,1));line-height:1.15}
+#zn .chip{font-size:calc(24px*var(--k,1));padding:4px 12px 5px;margin-bottom:8px}#zn:empty,#sub:empty{display:none}
+#sub{margin:-2px 0 8px;font:700 calc(28px*var(--k,1))/1.2 MapCond,MapCondSC,sans-serif;color:#6B2A7A;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}#sub .by{display:inline-flex;align-items:center;gap:8px}#sub img{height:46px}
+#about{margin:0;font-size:calc(29px*var(--k,1));line-height:1.28}.plain #about{font-size:calc(35px*var(--k,1))}.plain #name{margin-bottom:14px}
+#fact{margin-top:14px;padding:9px 16px 10px;background:#FFE9A8;border:3px solid var(--ink);border-radius:6px;font-size:calc(23px*var(--k,1));line-height:1.24}
 #know{font:700 25px/1.2 MapCond,MapCondSC,sans-serif;color:#B3184F}#ft{margin:0 0 3px}#src{font-size:17px;color:#5F3A6C}
 #side{display:flex;flex-direction:column;justify-content:space-between}
 #back{height:74px;flex:none;background:var(--hot);color:#fff;border:5px solid var(--ink);border-radius:10px;box-shadow:0 6px 0 var(--plum);font:700 36px/1 MapCond,MapCondSC,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px}#back svg{width:26px;height:26px}
@@ -52,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
  <img class="orc" alt="" style="left:0;width:84px" src="orl.png"><img class="orc" alt="" style="right:0;width:112px" src="orr.png">
  <section id="pop" aria-live="polite">
   <svg viewBox="0 0 1128 430" aria-hidden="true"><g stroke="#3B1046" stroke-width="5" stroke-linejoin="round"><path d="M64,3H1125V427H64L3,366V64Z" transform="translate(0 10)" fill="#5A1A66" stroke="#5A1A66"/><path d="M64,3H1125V427H64L3,366V64Z" fill="#FFFAF3"/><path d="M64,3H74V427H64L3,366V64Z" fill="#FFB7C0"/><circle cx="41" cy="215" r="17" fill="#C69AC8"/><path d="M41,215C14,196 -8,214 -34,190M41,215C16,222 -6,236 -30,222" fill="none" stroke="#6B2A7A"/></g></svg>
-  <div id="in"><div id="pic"></div><div id="tx"><h2 id="name"></h2><p id="about"></p><div id="fact"><div id="know"></div><p id="ft"></p><div id="src"></div></div></div>
+  <div id="in"><div id="pic"></div><div id="tx"><div id="zn"></div><h2 id="name"></h2><p id="sub"></p><p id="about"></p><div id="fact"><div id="know"></div><p id="ft"></p><div id="src"></div></div></div>
    <div id="side"><button id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,3L21,21M21,3L3,21" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span></span></button><div id="code2"></div><div id="qt2"></div></div></div>
  </section>
  <button id="lang" type="button"><b data-l="en">English</b><b data-l="zh" lang="zh-Hans">中文</b></button>
@@ -64,13 +66,16 @@ function paint(){const T=SCREEN[lang];document.documentElement.lang=lang==='zh'?
  document.querySelectorAll('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
  $('#lang').setAttribute('aria-label',lang==='en'?'Change language to Chinese':'切换到英文');
  drawMap(); if(open) fill(); qr()}
+const kx=()=>Math.min(innerWidth/1920,innerHeight/1080);
 const LOW=['redeem','panels','wishing','obstacle']; // booths along the top: their pop-up opens at the bottom
 function fill(){const b=BOOTHS[open][lang],T=SCREEN[lang],m=MAP[open],k=m.p||m.i[0];
- const z={castle:1.08,five:1.42,foosball:.86,wishcard:1.04,register:1.42,jenga:1.75,obstacle:1.55,panels:1.14,gift:1.6,soccer:1.65,photo:1.68,chess:1.65,xiangqi:1.6,badge:1.75,glitter:1.85}[k]||1.95,by={foosball:228,wishcard:262}[k]||(k==='panels'?240:292);
+ const z={castle:1.08,five:1.42,foosball:.86,wishcard:1.04,register:1.42,info:1.8,jenga:1.75,obstacle:1.55,gallery:.86,gift:1.6,soccer:1.65,photo:1.68,chess:1.65,xiangqi:1.6,badge:1.65,glitter:1.75,quest:1.7,ketupat:1.95,wc:1.9}[k]||1.6,by={foosball:228,wishcard:262,gallery:228,wc:280,glitter:286,quest:284,badge:276}[k]||292;
  $('#pic').style.background=m.c?m.c[4]:m.s[3];$('#pic').innerHTML=`<svg viewBox="0 0 232 382" aria-hidden="true"><g transform="translate(116 ${by}) scale(${z})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></svg>`;
- $('#name').textContent=b.name;$('#about').textContent=b.about;$('#back span').textContent=T.back;
+ $('#zn').innerHTML=zoneChip(open);$('#sub').innerHTML=subLine(open);$('#name').textContent=b.name;$('#about').textContent=b.about;$('#back span').textContent=T.back;
  $('#fact').hidden=!b.fact;if(b.fact){$('#know').textContent=T.know;$('#ft').textContent=b.fact;$('#src').textContent=T.source+b.src}
- const p=$('#pop'),low=LOW.includes(open);p.classList.toggle('low',low);p.classList.toggle('plain',!b.fact);p.style.transformOrigin=`${m.i[1]-(low?400:768)}px ${m.i[2]-(low?510:12)}px`}
+ const p=$('#pop'),low=LOW.includes(open);p.classList.toggle('low',low);p.classList.toggle('plain',!b.fact);/* make the words a little smaller if a long text does not fit */
+ {const x=$('#tx');let f=1;do{x.style.setProperty('--k',f);f-=.04}while(f>.6&&[...x.children].reduce((h,e)=>h+(e.hidden?0:e.getBoundingClientRect().height+parseFloat(getComputedStyle(e).marginTop)*kx()+parseFloat(getComputedStyle(e).marginBottom)*kx()),0)>x.clientHeight*kx())}
+ p.style.transformOrigin=`${m.i[1]-(low?400:768)}px ${m.i[2]-(low?510:12)}px`}
 /* ---------- QR code: follows the booth on screen, and switches to the backup site if the main one stops answering ---------- */
 let site=0;
 function qr(){const T=SCREEN[lang],s=siteBase(),ok=!!s.length;$('#code').hidden=$('#code2').hidden=!ok;$('#qt').textContent=ok?T.scan:T.noqr;$('#qt2').textContent=ok?T.scanTo:'';if(!ok)return;
