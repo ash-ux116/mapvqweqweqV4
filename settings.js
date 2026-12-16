@@ -6,7 +6,7 @@ const SETTINGS = {
   mainSite:   'https://tampines-event-map.chan-tingpeng-asher.workers.dev/',   // CLOUDFLARE
   backupSite: 'https://ash-ux116.github.io/mapwiejqjeiqwV3/',   // GITHUB
 
-  startLanguage: 'en',        // 'en' or 'zh'
+  startLanguage: 'en',        // 'en', 'zh', 'ms' or 'ta'
   resetAfterSeconds: 60,      // the TV goes back to the start when nobody touches it for this long
   gps: []                     // not used by the TV map, leave as it is
 };
