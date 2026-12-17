@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #lang button:focus,#back:focus{outline:none}
 /* booth pop-up, shaped like a wish tag */
 #pop{position:absolute;left:768px;top:12px;width:1128px;height:430px;visibility:hidden}
-#pop.low{left:400px;top:510px}
+#pop.low{left:256px;top:510px}
 .open #pop{visibility:visible;animation:pop .5s cubic-bezier(.2,1.3,.4,1)}
 #pop>svg{position:absolute;inset:0;width:1128px;height:430px;overflow:visible}
 #in{position:absolute;inset:24px 24px 24px 84px;display:grid;grid-template-columns:232px minmax(0,1fr) 218px;grid-template-rows:minmax(0,1fr);gap:22px}
@@ -68,7 +68,7 @@ function paint(){const T=SCREEN[lang];document.documentElement.lang=htmlLang(lan
  document.querySelectorAll('#lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)});$('#ai').textContent=T.ai;
  drawMap(); if(open) fill(); qr(); fitAll(); needFonts()}
 const kx=()=>Math.min(innerWidth/1920,innerHeight/1080);
-const LOW=['redeem','panels','wishing','obstacle']; // booths along the top: their pop-up opens at the bottom
+const LOW=['redeem','wishing','obstacle']; // booths along the top: their pop-up opens at the bottom
 function fill(){const b=BOOTHS[open][lang],T=SCREEN[lang],m=MAP[open],k=m.p||m.i[0];
  const z={castle:1.08,five:1.42,foosball:.86,wishcard:1.04,register:1.42,info:1.8,jenga:1.75,obstacle:1.55,gallery:.86,gift:1.6,soccer:1.65,photo:1.68,chess:1.65,xiangqi:1.6,badge:1.65,glitter:1.75,quest:1.7,ketupat:1.95,wc:1.9}[k]||1.6,by={foosball:228,wishcard:262,gallery:228,wc:280,glitter:286,quest:284,badge:276}[k]||292;
  $('#pic').style.background=m.c?m.c[4]:m.s[3];$('#pic').innerHTML=`<svg viewBox="0 0 232 382" aria-hidden="true"><g transform="translate(116 ${by}) scale(${z})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></svg>`;
@@ -76,7 +76,7 @@ function fill(){const b=BOOTHS[open][lang],T=SCREEN[lang],m=MAP[open],k=m.p||m.i
  $('#fact').hidden=!b.fact;if(b.fact){$('#know').textContent=T.know;$('#ft').textContent=b.fact;$('#src').textContent=T.source+b.src}
  const p=$('#pop'),low=LOW.includes(open);p.classList.toggle('low',low);p.classList.toggle('plain',!b.fact);/* make the words a little smaller if a long text does not fit */
  {const x=$('#tx');let f=1;do{x.style.setProperty('--k',f);f-=.04}while(f>.6&&[...x.children].reduce((h,e)=>h+(e.hidden?0:e.getBoundingClientRect().height+parseFloat(getComputedStyle(e).marginTop)*kx()+parseFloat(getComputedStyle(e).marginBottom)*kx()),0)>x.clientHeight*kx())}
- p.style.transformOrigin=`${m.i[1]-(low?400:768)}px ${m.i[2]-(low?510:12)}px`}
+ p.style.transformOrigin=`${m.i[1]-(low?256:768)}px ${m.i[2]-(low?510:12)}px`}
 /* ---------- QR code: follows the booth on screen, and switches to the backup site if the main one stops answering ---------- */
 let site=0;
 function qr(){const T=SCREEN[lang],s=siteBase(),ok=!!s.length;$('#code').hidden=$('#code2').hidden=!ok;$('#qt').textContent=ok?T.scan:T.noqr;$('#qt2').textContent=ok?T.scanTo:'';if(!ok)return;
